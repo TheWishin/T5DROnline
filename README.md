@@ -2,12 +2,12 @@
 
 Tekken 5: Dark Resurrection (PS3, PlayStation Network release) running natively
 on Windows. It is recompiled, not emulated. Online play runs through the
-launcher's own lobby, like Tekken 6 Native Online.
+launcher's own lobby.
 
 <!-- RELEASE LINE: the version and date in the next two lines change with every release, when it is tagged
 (docs/RELEASING.md "Cutting a release", step 2); the same lines are in docs/README.de.md. -->
-**Release 1.2.3 (2026-11-10).** Download
-`T5DR-Online-1.2.3.zip` from https://github.com/TheWishin/T5DROnline/releases
+**Release 1.2.5 (2026-12-05).** Download
+`T5DR-Online-1.2.5.zip` from https://github.com/TheWishin/T5DROnline/releases
 
 **Community Discord:** https://discord.gg/4DwDHAkk2x -- questions, matches, feedback.
 
@@ -26,13 +26,12 @@ and Français (**Settings** -> **Language**).
 
 - The PS3 game's program is translated to C++ ahead of time (static
   recompilation) and compiled into a normal Windows program. No emulator runs.
-- The model is the same as
-  [Tekken 6 Native Online](https://github.com/Ekspym/Tekken6-native-online).
-  This repository and its releases contain **no part of the game**.
+- T5DR Online is a launcher, a build tool and a lobby. This repository and its
+  releases contain **no part of the game**.
 - You build the game on your own PC from **your own copy**: the PSN package
   (`.pkg`) and the license (`.rap`) from your own account. The launcher does
   this for you.
-- Online play between friends works like Tekken 6 Native Online: log in (or
+- Online play between friends: log in (or
   play as a guest) in the launcher's Online tab, find an opponent, and the game
   starts directly in the fight. See "Online".
 
@@ -62,11 +61,11 @@ tested between two real PCs over the internet (AMD/60 Hz vs Intel/240 Hz).
 | Display | Resizable window, borderless fullscreen (Alt+Enter or F11). **Internal resolution** from Lowest (0.5x) over Native (720p) to 1080p, 1440p and 4K, or Auto (the screen's step, at most 1080p on integrated graphics) (launcher Settings, `PS3_INTERNAL_RES`); every step checked in fights, menus, movies and character select. Less GPU work at 1080p and above (1.1.3). On integrated graphics Auto is the default (1.1.4). For weak or old graphics cards: Settings -> Graphics (Shadows, Effects, **Lowest (old graphics cards)**) (1.1.5). |
 | Music, sound effects, movies | Work. |
 | Controls | Keyboard, Xbox pads (XInput), DualShock 4 and DualSense over USB and Bluetooth (read directly, no Steam needed), arcade sticks and hitboxes (DirectInput), two local players, buttons set in the launcher (Settings -> Set up controllers) or in `controls.ini`. Short taps are never lost. Tried by a person: an Xbox pad and an arcade stick, every input came through, smooth. **Set up controllers** found no controller at all from 1.1.0 to 1.1.3; it works again (1.1.4). |
-| Training tools | In Practice: an input display (each player's last inputs with how many frames each was held) and frame data after each exchange (startup, and who can act first: `+3`, `-12`), drawn sharp over the picture at any resolution. Launcher Settings -> Training overlay (Off / Inputs / Inputs + frame data, also in the other offline modes, online only your own inputs), F2 switches it in the game. Practice tools (offline): SELECT+3 puts both fighters back to the start or against a wall, the dummy blocks after the first hit / crouches / walks / sidesteps, 5 recording slots for the dummy (Settings -> Practice tools). Online: **training rooms** with a friend, endless health, nothing counted (1.1.5). See `docs\TRAINING.md` (in the release zip). |
+| Training tools | In Practice: an input display (each player's last inputs with how many frames each was held) and frame data after each exchange (startup, and who can act first: `+3`, `-12`), drawn sharp over the picture at any resolution. Launcher Settings -> Training overlay (Off / Inputs / Inputs + frame data, also in the other offline modes, online only your own inputs), F2 switches it in the game. Practice tools (offline): SELECT+3 puts both fighters back to the start or against a wall, the dummy blocks after the first hit / guards / crouches / walks / sidesteps and techs when knocked down (1.2.4), 5 recording slots for the dummy (Settings -> Practice tools). Online: **training rooms** with a friend, endless health, nothing counted (1.1.5). See `docs\TRAINING.md` (in the release zip). |
 | Input lag | A jab shows on screen about 35-40 ms after the press in fullscreen (the PS3 on a TV: ~42 ms plus the TV), a frame less than before. In a window add one frame (Windows draws the window). |
 | Saving | Works. The in-game clock shows the real date. |
 | Long sessions | The old memory bug (white screen after a few trips through the title) is fixed. |
-| Online play | Works on one PC and through the public lobby server. Rollback netcode: 1 frame of input delay up to ~60 ms ping, 2 above, at least 3 above 150 ms and 4 above 250 ms (1.1.5) (Settings -> Online input delay; ranked: always 2, more above 150 ms), about 60 fps at 150 ms ping on an 8-thread PC (now and then a picture is shown twice), tested at 0/50/150 ms ping with packet loss. Played between two real PCs over the internet (2026-10-18). Quick and ranked search prefer opponents with a low ping (estimated through the nearest relay server, or the ping two players measured in the last 7 days) and widen the search while you wait. The Ping column, a found match, a challenge and an invite show the ping through the nearest relay server and whether the match will most likely be direct or relayed (1.1.5). Many cancelled matches in a row no longer break the open game. Nobody can pause an online fight. Matches connect even when a firewall blocks the game: through the relay when nothing else gets through (1.1.3), and there the game plays like a direct match at the same ping: the launcher forwards the game's packets the moment they arrive (1.1.4). |
+| Online play | Works on one PC and through the public lobby server. Rollback netcode: 1 frame of input delay up to ~60 ms ping, 2 above, at least 3 above 150 ms and 4 above 250 ms (1.1.5) (Settings -> Online input delay; ranked: always 2, more above 150 ms), about 60 fps at 150 ms ping on an 8-thread PC (now and then a picture is shown twice), tested at 0/50/150 ms ping with packet loss. Played between two real PCs over the internet (2026-10-18). Quick and ranked search prefer opponents with a low ping (estimated through the nearest relay server, or the ping two players measured in the last 7 days) and widen the search while you wait. The Ping column, a found match, a challenge and an invite show the ping through the nearest relay server and whether the match will most likely be direct or relayed (1.1.5). Many cancelled matches in a row no longer break the open game. Nobody can pause an online fight. Matches connect even when a firewall blocks the game: through the relay when nothing else gets through (1.1.3), and there the game plays like a direct match at the same ping: the launcher forwards the game's packets the moment they arrive (1.1.4). Play by IP (1.2.5): two friends play with no lobby server, by the host's address; only the host needs open ports (TCP 7810, UDP 7811). Tested with two real games on one PC, not yet between two PCs over the internet. |
 | Online character select | Quick matches, rooms and friend invites also offer Jinpachi (top row, right end) and the game's random cell (top row, left end), for both players; ranked matches and tournament sets do not. Mokujin and the random cell draw anew in every match (1.1.4). |
 | Casual choices | Challenges, invites and rooms: ask for P1, P2 or any side and for a stage (the stages have their real names), and **Rematch: swap sides** afterwards. **My health (casual)**: a health handicap from 150 % (since 1.1.7) down to 30 %, shown to both players. Ranked and tournaments stay as they are (1.1.5). |
 | Intros, replays | Online, the fighters' intros (about 7 s) and the replay after a round (about 9 s) are skipped as soon as both players have pressed Start; one player alone skips nothing, and Start still never pauses an online fight (1.1.4). |
@@ -246,7 +245,10 @@ It is game data. Do not share it. To uninstall, delete the whole folder.
   **SELECT** and press 3 to put both fighters back where the fight started
   (f+3 / b+3: the dummy against the wall in front of / behind you; df+3 /
   db+3: you against the wall), 1 / 2 / 4 to record the dummy, play it once or
-  in a loop (5 slots), and tap forward / back for what the dummy does. More in
+  in a loop (5 slots), tap forward / back for what the dummy does (blocks after
+  the first hit, a guard of the game's own, a movement loop) and d+3 / u+3 for
+  its wake-up when knocked down (a tech roll, quick recovery or backward roll; it
+  guards again once it stands, 1.2.4). More in
   `docs\TRAINING.md` (in the release zip).
 - **Settings** -> **Unlocks** (offline play; all Off by default):
   - **Unlock all stages**: the Tekken 5 stages (the old ones, normally earned
@@ -385,7 +387,7 @@ Good to know:
   network. Allow it for **private networks**. Clicked Cancel? Matches still
   connect, some only through the relay; the Online tab shows a firewall line
   with **How to fix**.
-- Netcode: rollback, like Tekken 6 Native Online. Input delay follows the ping:
+- Netcode: rollback. Input delay follows the ping:
   1 frame up to about 60 ms, 2 above; from 1.1.5 at least 3 frames above
   150 ms and 4 above 250 ms (ranked too), so far matches jump less.
   **Settings -> Online input delay** can
@@ -458,6 +460,27 @@ Good to know:
   your fighters and your match history, where **Watch replay** plays a match
   that has a replay on this PC.
 - More in `docs\ONLINE.md` (in the release zip) and `docs\RANKED.md` (in the release zip).
+
+### Play by IP (no server)
+
+From 1.2.5 two friends can play without the lobby server. In the **Online**
+tab, logged out, click **Play by IP**. One of you presses **Host**, the other
+types the host's address (`203.0.113.5` or `203.0.113.5:7810`) and presses
+**Join**. No account is needed and nothing is counted. The match plays like a
+casual lobby match: the game's own character select, your costumes, rollback,
+first to 3 rounds. Afterwards **Play again** or **Leave**.
+
+- Only the host needs open ports: TCP 7810 and UDP 7811. With Settings ->
+  "Open the game's port on my router during online matches" on, the launcher
+  asks the router to open them and shows the address your friend types;
+  otherwise forward both ports to the host's PC. The joiner needs nothing.
+- Both need the same version. Hosting stops by itself after 30 minutes.
+- The setup connection is not encrypted, and anyone with your address and the
+  same version can join while you host: give the address only to your friend.
+- No public IPv4 address of your own (DS-Lite, CGNAT)? Let your friend host.
+- Details: `docs\ONLINE.md` (in the release zip) "Play by IP". Cannot connect?
+  [docs/TROUBLESHOOTING.md](TROUBLESHOOTING.md) "Play by IP: my friend
+  cannot connect".
 
 ### Start a search from a shortcut
 
@@ -617,9 +640,6 @@ will use our own lobby.
   our patches in `patches/ps3recomp/`.
 - **n0madic** -- the macOS (Apple silicon) port: Metal renderer fixes, SDL2
   sound, VideoToolbox movies (ps3recomp patches 0071-0073, 1.1.5).
-- **[Tekken 6 Native Online](https://github.com/Ekspym/Tekken6-native-online)**
-  by Ekspym. The inspiration for how this project works: a build-it-yourself
-  launcher, a lobby and rollback netcode.
 - **RPCS3** -- we never run or install it. We followed its open source as a
   reference for the PS3 package and license (NPDRM) decryption. The build also
   downloads two public text files from its repository (`rpcs3/Crypto/key_vault.h`
@@ -637,7 +657,9 @@ will use our own lobby.
 No Sony or Namco code, keys or assets are in this repository or in a release.
 You must own the game. The game's program, its data, the translated code, the
 keys and your `.pkg` / `.rap` stay on your own PC. Git ignores them, and the
-project's CI runs a guard that fails on anything game-derived.
+project's CI runs a guard that fails on anything game-derived. Every release
+zip is searched before it is published, and the build stops if it finds a game
+file, translated game code or a known PS3 key constant.
 
 This is a fan project. It is not affiliated with or endorsed by Bandai Namco
 Entertainment or Sony Interactive Entertainment. Tekken is a trademark of Bandai
