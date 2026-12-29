@@ -14,14 +14,19 @@ tier 1) and Wine / Proton (`launcher/problem_check.py`; `python launcher/problem
 prints the same in English).
 
 **Problems? Click "Report a problem"** (launcher, Play offline tab; also in the Build tab
-and in the Online tab after a match). It makes one zip on your Desktop. Send the
+and in the Online tab after a match). It makes one zip on your Desktop or in
+[RecompLauncher's reports folder](#recomplauncher). Send the
 zip to the person who gave you the game, or attach it to an issue at
 https://github.com/TheWishin/T5DROnline/issues. Details:
 [How to collect logs](#how-to-collect-logs).
+If the latest build stopped for a known reason, the report window explains what you need or can try.
+For missing or invalid game files, or an unsupported edition, describe the problem before sending; you can always save the zip.
+Without a known build stop, an empty report asks for one sentence first. Press Send again to send it without text.
 
 Contents:
 
 - [Where things are](#where-things-are)
+- [RecompLauncher](#recomplauncher)
 - [Building the game](#building-the-game)
 - [The launcher does not start](#the-launcher-does-not-start)
 - [Updates](#updates)
@@ -62,6 +67,30 @@ In the folder where you extracted the release (say `C:\T5DR`):
 To start over completely, delete `native\` (you lose your saves: copy
 `native\gamedata` first).
 
+## RecompLauncher
+
+In RecompLauncher (by another team), use **Easy Setup** for T5DR Online on Windows.
+Choose your PSN game package (`.pkg`) and its matching licence (`.rap`) from your
+own account. US 01.00 and EU Online 02.00 or 02.01 support online and offline
+play. Only EU Online 02.00 can skip the licence. EU 01.00 plays offline only.
+US 01.01, Japanese packages and discs cannot be built.
+
+**Play** opens the T5DR launcher with the game already built in `native\`.
+RecompLauncher handles updates and runs setup again after an update. If you cancel
+the build, run setup again to finish it. Keep your original files in case you need
+to build from scratch.
+
+- Start through RecompLauncher to use this copy's login and settings. If you
+  already have a T5DR login on this PC, you can reuse it without changing the
+  original file.
+- RecompLauncher and the T5DR launcher both read `launcher.json` in the install
+  folder. Close T5DR before changing settings in RecompLauncher.
+- The data folder (normally `recompdata\` inside the install folder) holds the
+  login, shared settings, cache and lobby host files. Video clips go in `clips\`.
+  **Report a problem** puts the zip in `reports\` there. Open it with **Open problem reports** in RecompLauncher.
+- Backups cover both saves, costume slots, settings, `native\controls.ini` and
+  replays in `native\replays\`. The login stays out of save backups.
+
 ## Building the game
 
 The launcher shows one red sentence when the build stops. Find it here. The
@@ -69,10 +98,9 @@ steps and times are in the [README](README.md).
 
 ### "This copy is a different version of the game"
 
-The port supports exactly one program: **TEKKEN 5 DARK RESURRECTION ONLINE, US
-PSN, `NPUB30009`, version 01.00.** The builder checks it within seconds and
-refuses everything else. Not supported: disc copies, other regions, other
-versions or updates.
+For the US release, use **TEKKEN 5 DARK RESURRECTION ONLINE, US PSN, `NPUB30009`,
+version 01.00.** For the European release (`NPEA00019`), use 02.00 or 02.01
+for online and offline play, or 01.00 for offline play only.
 
 How to tell what you have: choose the `.pkg` in the Build tab. The line under it
 shows the content ID and size.
@@ -108,6 +136,11 @@ The `.rap` is for another package. Use the one whose name contains the
 package's content ID:
 `UP0700-NPUB30009_00-UPDATE0000010000.rap`. It is exactly 16 bytes.
 
+### "Choose your game package (.pkg) and its license (.rap) first"
+
+Choose both files before building: the game package (`.pkg`) and its license
+(`.rap`) come from your own PSN purchase. T5DR Online does not contain the game.
+
 ### "Choose your license file (.rap) first" or "is not a PS3 license"
 
 The build cannot run without the `.rap`. It is the PSN license of your own
@@ -122,16 +155,19 @@ The game cannot be built without your own license, and we cannot provide it.
 
 ### "Decrypting the game program failed"
 
-Usually the package is incomplete. It should be exactly **619,430,240 bytes**.
-Download it again from your account. If the size is right, send `native\build.log`.
+If the package has the supported size, its license file or the key data may not
+fit. Press **Report a problem** and include the build log. An incomplete package
+must be downloaded again from your own account.
 
-### "Could not download the public PS3 key data from github.com"
+### "Could not download the public PS3 key data from raw.githubusercontent.com"
 
-The first build fetches about 50 KB (two text files) from
-`raw.githubusercontent.com`, needed once. The build tries 3 times with a short
-wait; if it still fails, check your internet connection or firewall. A VPN,
-proxy or antivirus "web shield" may block it. Press BUILD GAME again once it
-works. The build continues where it stopped.
+The first build fetches the public key data from `raw.githubusercontent.com`.
+A complete file is reused, even with **Redo every step**. Older incomplete files
+are refreshed; if that fails, an existing file still works for packages whose
+entries it already contains. Some internet providers and security programs block
+this host. Check your connection or firewall, then press **BUILD GAME** again.
+If Windows cannot verify its certificate, run Windows Update, check the PC's
+date and time, or turn off HTTPS scanning in the antivirus program, then retry.
 
 ### "The ps3recomp copy in this folder does not match this version of the port"
 
@@ -274,6 +310,26 @@ whole zip again."
 - Did you run it from inside the zip viewer? Extract all first.
 - Did antivirus remove `python\` files? Restore them, or extract again.
 - Is the folder in Program Files? Use another folder.
+
+### The launcher closes by itself when a controller or many USB devices are connected (1.2.5 and older)
+
+Windows' old joystick API can crash inside Windows while listing connected devices, closing the whole
+launcher when the Online tab or Controls window reads controllers; 1.2.6 fixes this by using DirectInput 8.
+For 1.2.5, turn off controller navigation before starting the launcher:
+
+1. Close the launcher. In Windows Search, type **environment variables** and open
+   **Edit environment variables for your account**.
+2. Under your user variables, click **New**. Enter `T5_PAD_NAV` as the variable
+   name and `0` as its value, then confirm the dialogs with **OK**.
+3. Start the launcher again. Avoid Settings -> **Set up controllers...** on
+   1.2.5: the variable stops controller reading in the Online tab only.
+
+Putting `T5_PAD_NAV=0` in Settings -> **Extra settings** does **not** work for
+this: those settings reach the game, not the launcher itself. The Online tab's
+info line next to **Use a controller here** says when this variable disables
+controller navigation. After updating to **1.2.6**, delete `T5_PAD_NAV` from your
+user environment variables and restart the launcher so controller navigation
+works in the Online tab again.
 
 ## Updates
 
@@ -427,22 +483,26 @@ unsupported. This is different from exit **13**, where Direct3D 12 could not
 be initialized. The log records the selected adapter, failing operation,
 HRESULT and `GetDeviceRemovedReason`; later patch `0076` adds DRED diagnostics.
 
-The launcher now names the HD 4400 case when that adapter was selected in this
-run and exit 12 or a runtime device-loss diagnostic was seen. It retains the
+The launcher names the selected Haswell adapter (Intel HD 4200, 4400, 4600,
+5000, Iris 5100 or Iris Pro 5200) when exit 12 or a runtime device-loss
+diagnostic was seen. It retains the
 adapter name even after startup lines leave the last 200 log lines. **Check my
 problem** also recognizes the adapter and device-loss diagnostics together in
 the newest game log. A mention of the card alone does not trigger this advice.
 
-Things for the affected player to try (**untested on HD 4400**):
+Things for the affected player to try (**untested on these Haswell GPUs**):
 
-- Install the latest graphics driver offered for this PC by its maker.
 - Close programs and overlays that use the GPU.
 - In launcher Settings, set **Internal resolution** to **Lowest (0.5x)**.
 - If the PC has another GPU, select it for `t5dr.exe` in Windows Graphics settings.
 
+A newer Intel driver does not help. From 15.40.44.5107 (2021) on, Intel's drivers
+switch DirectX 12 off on these chips (a security fix).
+
 These steps may not resolve the failure. No renderer fix is claimed. The player
-and maintainer still need a real build and an HD 4400 startup run to verify the
-message and determine the cause. If it repeats, use **Report a problem** and
+and maintainer still need a startup run on the affected GPU to verify the
+message and determine the cause. These chips may lack a working Direct3D 12
+driver and may not run the game. If it repeats, use **Report a problem** and
 send the report privately to the maintainer, with the driver version and whether
 the failure happens before any picture. Do not add the report or player logs to
 this source mirror. No simulation or online rules were changed.
@@ -628,6 +688,26 @@ mode, 48 kHz; Windows converts other rates).
 Default keys and buttons are in the README. Pads are read even when the window is
 not focused. The keyboard works only while the game window has the focus.
 
+### Two players on one PC
+
+Open **Settings -> Set up controllers...**, choose **Players on this PC**, then
+Save and restart the game. **Keyboard and controller** separates the keyboard
+(player 1) and pad (player 2); swap the players there if you prefer. **Two on the
+keyboard** enables the second keyboard player with a separate layout: WASD +
+U/I/J/K and arrows + number pad (Num Lock on). Start/Select use Enter/Backspace
+and Num+/Num-. Your existing keyboard bindings are kept; check the shared-key
+warning if you already have custom bindings. **Two controllers** assigns separate
+players to the first two pads. Every device row names the player it drives;
+**One player** restores the usual keyboard and first pad sharing player 1.
+
+A second keyboard row with no keys is inactive: choose **Two on the keyboard**,
+or select that row and set its buttons. **Revert** discards unsaved edits,
+including the setup change. Online still follows the local port pressed last,
+so either device in **Keyboard and controller** remains usable; an online match
+has one local player.
+**Two controllers** also keeps the keyboard available on player 1. If simultaneous
+keyboard presses disappear, the keyboard's rollover limit may be the cause.
+
 ### A controller is not detected
 
 - Plug it in. Pads can be plugged in or out while the game runs. A new pad takes
@@ -682,6 +762,29 @@ B5 L1, B6 R1, B7 L2, B8 R2, B9 Share/Create, B10 Options, B11 L3, B12 R3, B13 PS
 B14 touchpad click; the game also reads B15 = mute (DualSense) and B16-B19 = the
 DualSense Edge's Fn buttons and back paddles (left Fn, right Fn, left paddle,
 right paddle).
+
+### No vibration on my Xbox controller
+
+Vibration defaults to **Auto**, including with older settings files. Auto uses
+Normal for European Online and Off for the US version or European 01.00, which
+make no actuator calls. In the launcher's **Settings > Controls**, choose
+**Weak** or **Normal** under **Controller vibration** to enable the optional US
+effect, or **Off** to disable vibration, then restart the game.
+Vibration is sent to XInput devices even when the driver reports no motors. Keyboard, HID and
+DirectInput controllers have no vibration output. Look for the `[pad]` line
+that names the device on your player's port; an XInput device without motors
+has no vibration output. The game sees the same controller capabilities on all
+PCs, regardless of physical motor support. Replay playback and spectating do not vibrate.
+
+The US Online program has no actuator calls. It uses a local effect for hits
+taken, blocks and KOs; online only your own pad responds. The European Online
+program uses its own actuator calls instead, preserving its Xbox vibration from
+1.2.5 with Auto. Off creates no vibration worker or event and makes no XInput
+output calls. Problem reports show both the chosen setting and its effective
+level for the installed game. Neither effect changes the match,
+rollback state or replay contents. See `docs\CONTROLS.md` (in the release zip)
+for the setting, environment variable and limitations. No real controller test
+was possible here; the automated checks use a fake XInput motor sink.
 
 ### PlayStation controllers (DualShock 4, DualSense) and Steam
 
@@ -775,7 +878,27 @@ device = dinput:054C:0CE6
 (`054C:0CE6` = DualSense, `054C:0DF2` = DualSense Edge, `054C:09CC` or
 `054C:05C4` = DualShock 4; the `[pad] found HID` line shows yours.) If the other
 controller is an Xbox-type one you never use, `xinput = 0` under `[general]`
-does the same. A pinned port 1 stays the only online player in 1.1.2 too.
+does the same. An explicit XInput/DirectInput device pinned to player 1 stays
+the only online player; `device = none` does not pin the online player.
+
+### Two players on one PC, and online input
+
+In **Settings -> Set up controllers... -> Players on this PC**, choose
+**Keyboard and controller**, **Two on the keyboard**, or **Two controllers**
+for local Versus. The window shows the actual keys. **Two on the keyboard**
+does not use controllers. Leaving that setup restores the first player's old
+keys unless you changed them yourself, including after saving and reopening.
+Controller settings and a chosen device follow the controller when you swap
+players. Choosing a setup keeps controller types you switched off; the window
+explains which controllers are therefore not read.
+
+Online, only one of you plays. The game follows the keys or controller pressed
+last, so nobody should touch the other player's keys or controller during an
+online match. To fix it to one local player, put `T5_NET_PADPORT=1` (player 1)
+or `T5_NET_PADPORT=2` (player 2) in **Settings -> Extra settings**. These are the
+local player assignments, regardless of the side you play online. Remove that
+line to follow presses again. Reserving a keyboard player with `device = none`
+does not fix online input to that player.
 
 ### The Controls screen (Settings -> Set up controllers...)
 
@@ -789,13 +912,16 @@ controller it is.
   read while the game or another program has the focus). Click into it and
   press again. Does Windows see the controller? Open `joy.cpl` and press a
   button. Xbox pads and XInput-mode sticks show as "Xbox pad (XInput)", everything
-  else as "DirectInput controller". The screen reads DirectInput controllers
-  through the Windows joystick API, which knows buttons B1 to B32 and one hat;
-  a button above B32 has to be written by hand (`1 = B40`). A DualShock 4 or
-  DualSense on Bluetooth that Steam or DS4Windows used since it was turned on
-  is not seen here (the game reads it): turn the pad off and on with Steam
-  closed (see [PlayStation controllers and
-  Steam](#playstation-controllers-dualshock-4-dualsense-and-steam)).
+  else as "DirectInput controller". Since 1.2.6 the screen reads DirectInput
+  controllers through DirectInput 8, with buttons **B1-B128**, all **four hats**,
+  the **X, Y, Z, RX, RY and RZ axes**, and **two sliders**. These use the same
+  source names and thresholds as the game, so a button such as B40 can be set
+  here directly. DualShock 4, DualSense and DualSense Edge use the PlayStation
+  reader over USB and Bluetooth, including full Bluetooth reports after Steam
+  or DS4Windows used the pad; there is no need to turn the pad off first (see
+  [PlayStation controllers and
+  Steam](#playstation-controllers-dualshock-4-dualsense-and-steam)). Xbox pads
+  use XInput. Each controller appears once, and nothing is sent to a controller.
 - **"That was several buttons at once".** Two buttons (or a stick moved
   diagonally) went down together. Press one button, or move the stick in one
   direction only. Macros like 1+2 are set by pressing the one button that should

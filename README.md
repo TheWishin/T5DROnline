@@ -6,8 +6,8 @@ launcher's own lobby.
 
 <!-- RELEASE LINE: the version and date in the next two lines change with every release, when it is tagged
 (docs/RELEASING.md "Cutting a release", step 2); the same lines are in docs/README.de.md. -->
-**Release 1.2.5 (2026-12-05).** Download
-`T5DR-Online-1.2.5.zip` from https://github.com/TheWishin/T5DROnline/releases
+**Release 1.2.6 (2026-12-29).** Windows
+`T5DR-Online-1.2.6.zip`. [Published releases](https://github.com/TheWishin/T5DROnline/releases)
 
 **Community Discord:** https://discord.gg/4DwDHAkk2x -- questions, matches, feedback.
 
@@ -16,6 +16,10 @@ launcher's own lobby.
 connection, 26 ms ping, 60 fps). Please end matches normally, not with Alt+F4.
 
 Found a bug? Please report it (see "Bug reports" below).
+
+The Windows zip supports **RecompLauncher Easy Setup**. Choose your own
+`.pkg` and `.rap` there. RecompLauncher manages updates for that copy.
+You can also run the T5DR launcher on its own.
 
 Deutsch: `docs\README.de.md` in this folder.
 
@@ -45,7 +49,13 @@ page. The T5DR launcher keeps working, and both can use the same T5DR install.
 Be online in one launcher at a time. Community for both:
 the OpenRecomp-FGC Discord.
 
-## Status (2026-10-21)
+## Status (1.2.6)
+
+Set up [two players on one PC](#two-players-on-one-pc), choose Xbox vibration
+or turn on classic Tekken 5 stages for offline Arcade. The replay viewer
+compresses checkpoints in the background to reduce pauses. The Poolside
+floor stays bright behind the rankings. Small fighter portraits show a
+three-letter code when space is tight. Hover to see the full name.
 
 Tested on one development PC (Windows 11, 16-core Ryzen 9, RTX 3090). Online play was
 tested between two real PCs over the internet (AMD/60 Hz vs Intel/240 Hz).
@@ -73,7 +83,7 @@ tested between two real PCs over the internet (AMD/60 Hz vs Intel/240 Hz).
 | Rooms | Lobby rooms for 2, or community rooms for up to 8 who take turns (winner stays, or everyone in turn); open, with a password or an invite code, or hidden (1.1.3). Friends who know a room's password always get in, even while strangers guess at it; the host sees how many wrong passwords came and can turn those networks away (1.1.4). **Training rooms** (1.1.5): practice with a friend, damage never KOs, hold SELECT to give up. |
 | Tournaments | Accounts join tournaments on the Online tab (tournament hosts create them; for one of the 20 host slots, DM wishin): single or double elimination, sets of best of 3 or 5, up to 64 players; the server calls each set and the game starts by itself (1.1.3). |
 | Alerts | In another window while you wait? When a match is found, someone joins your room, it is your turn in a room, a friend invites you, a tournament set is ready or your opponent asks for a rematch, the launcher plays a short chime and its taskbar button flashes until you are back (Settings -> Sound and taskbar flash; on by default; 1.1.4). |
-| Replays | Every online match is saved (a few KB). The **Replays** tab plays it again in the game and checks that it is identical to the live match. |
+| Replays | Recording is on by default. The **Replays** tab plays back a match, checks it against the live game and lets you jump between rounds. |
 | Spectating | **Watch** a friend's match, a room's match or a tournament set live in your own game, a few seconds behind and checked frame by frame; only when both players allow it (Settings -> Spectators) (1.1.3). A room's Watch also works between a match and its rematch, and friends and room members come first at a full match (1.1.4). |
 | Launcher | English plus six translations: Deutsch, Español, 한국어, 日本語, Português (Brasil), Français, with nothing cut off at 100 % and 150 % display scaling. The Settings tab scrolls. Next to every name on the Online tab stands the game's own rank plate, read from your own game after BUILD GAME, and the window redraws more than twice as fast (1.1.4). **Check my problem** finds the known problems in this PC's logs, a **Stats** page shows every fighter's matches and win rate, your profile shows your record and your match history with **Watch replay** (1.1.5). Updates itself; from 1.1.5 only with updates signed by the project. |
 | Build from your copy | Works on the development PC. A stopped helper process no longer hangs the build at "Translate code"; a file that fails to compile gets a second try (1.1.3). Unpacking needs far less memory, a package of another version (01.01) is named as such, and a step that prints nothing for long says so (1.1.5). |
@@ -255,6 +265,11 @@ It is game data. Do not share it. To uninstall, delete the whole folder.
     after about 50 fights, a few Arcade runs) are there in Arcade, VS, Practice
     and the rest, without clearing Arcade. Your save is not changed: switched off, the
     game is as before.
+  - **Arcade Mode with the Tekken 5 stages**: offline Arcade gives each opponent
+    an associated Tekken 5 stage with that stage's own music, with Jinpachi on the
+    Final Stage. The option is off by default. It works with the US and
+    European Online games. The stage choices were made for this option.
+    A continue keeps the stage. The option adds no ending movies.
   - **Unlock Jinpachi and Random select**: the character select has Jinpachi
     (top row, right end) and the random cell (top row, left end) without
     clearing Arcade. Your save is not changed. Online you do not need it: casual
@@ -271,7 +286,7 @@ It is game data. Do not share it. To uninstall, delete the whole folder.
 - **Esc** closes the game. The **Stop game** button does too. In an online
   match press Esc twice: closing the game there (Esc, Alt+F4, the window's X)
   counts as a loss.
-- Two players on one PC: connect a second pad, then choose Versus.
+- For Versus, [choose the controls for both players](#two-players-on-one-pc).
 - Tips for now:
   - Go back to the title screen as little as you can (memory bug).
   - Do not leave the game idle at the title.
@@ -296,8 +311,9 @@ Keyboard (default) and Xbox controller:
 
 - The keyboard works only while the game window has the focus. Pads work even
   when it does not.
-- Keyboard and the first pad both drive player 1. Online, the controller you
-  press is your player, whichever port it has (a pinned `[port1] device` in
+- By default, keyboard and the first pad both drive player 1. Choose a local
+  setup below to separate them. Online, the controller you press is your player,
+  whichever port it has (an explicit XInput/DirectInput `[port1] device` pin in
   `controls.ini` stays the only one).
 - PlayStation pads (DualShock 4, DualSense) are read directly, over USB and
   Bluetooth, also after Steam or DS4Windows used them (no Steam needed; started
@@ -305,6 +321,12 @@ Keyboard (default) and Xbox controller:
   Arcade sticks and hitboxes are read through DirectInput. Nothing to install.
   An arcade stick was tried on real hardware: every input came through.
 - Pads can be plugged in or out while the game runs.
+- **Settings -> Controls -> Controller vibration** applies on the next start.
+  **Auto** keeps European Online at Normal and leaves the US game and
+  European 01.00 off. Choose **Weak** or **Normal** for hit feedback in the
+  US game. Vibration requires an Xbox-compatible XInput controller with motors.
+  Only your own controller responds online. Watching a replay or spectating
+  leaves the motors off. See `docs\CONTROLS.md` (in the release zip).
 - In the launcher's Online tab a pad or stick runs the lobby without mouse or
   keyboard: A / Cross accepts, rematches and searches, B / Circle declines and
   stops (DualShock 4 and DualSense too, also over Bluetooth after Steam or
@@ -328,6 +350,9 @@ Keyboard (default) and Xbox controller:
   a d-pad. **Save** writes `native\controls.ini`; the game reads it when it
   starts. **Reset to defaults** takes the controller back to the default buttons.
   Your comments and other settings in the file are kept.
+  Since 1.2.6, DirectInput 8 reads buttons B1-B128, four hats, six axes and two
+  sliders with the game's source names and thresholds. The PlayStation reader
+  also sees full Bluetooth reports after Steam or DS4Windows used the pad.
   With the controller itself: Up / Down choose a button, Cross sets it,
   Triangle clears it, Start saves, Circle closes (the controller's buttons as
   your `controls.ini` has them). This works only while that window is in front;
@@ -344,6 +369,31 @@ Keyboard (default) and Xbox controller:
   play only (online games use a fresh save of their own, see "Online").
 - A test zip made before 2026-10-16 evening has only the keyboard and Xbox pads.
   `controls.ini` and DirectInput came later.
+
+### Two players on one PC
+
+Open **Settings -> Set up controllers...** and choose **Players on this PC**:
+**Keyboard and controller** puts the keyboard on player 1 and the pad on player 2;
+you can swap them, with the pad's settings and chosen device. **Two on the keyboard**
+enables both keyboard players; controllers are not used in that setup. With no
+custom keys, player 1 uses WASD + U/I/J/K and player 2 uses arrows + number pad
+(Num Lock on); Start/Select are Enter/Backspace and Num+/Num-. Existing keyboard
+bindings are kept; a missing player gets free groups of nearby keys, shown in
+the window. Leaving **Two on the keyboard** restores player 1's earlier keys,
+even after saving and reopening, unless you changed those keys yourself.
+**Two controllers** gives the first two pads separate players. Each device
+row shows its player. **One player** restores the usual shared keyboard/pad
+setup. Save, then restart the game; **Revert** discards unsaved edits, including
+the setup change. Your disabled controller types and chosen devices are kept.
+
+Online, only one of you plays. The game follows the keys or controller pressed
+last, so nobody should touch the other player's keys or controller during an
+online match. In **Settings -> Extra settings**, `T5_NET_PADPORT=1` fixes online
+input to player 1; `T5_NET_PADPORT=2` fixes it to player 2 (the local player
+assignment, regardless of your side in the online fight). A specific controller
+pinned to player 1 also keeps online input on player 1; `device = none` does not.
+**Two controllers** also keeps the keyboard available on player 1.
+A keyboard may limit how many simultaneous keys it can register.
 
 ## Online
 
@@ -512,16 +562,14 @@ costumes show for the spectators too. Details: `docs\SPECTATE.md` (in the releas
 
 ### Replays
 
-Every online match is saved as a replay (a few KB, in `native\replays`). The
-**Replays** tab lists them with date, fighters, result and opponent; **Watch**
-plays the match again in the game, exactly as it happened: the same inputs
-frame by frame, checked against the live match while it plays (the tab says
-"identical to the live match" at the end). While it plays, **START** (Enter)
-pauses, **SELECT** (Tab) ends it. A rematch is shown after the matches before
-it in the same session (a rematch starts from what the match before it left).
-The tab can switch recording off or leave the players' names out. A
-replay plays only with the game version that recorded it. Details:
-`docs\REPLAYS.md` (in the release zip).
+By default the game saves online matches in `native\replays`. In **Replays**,
+pick a match and press **Watch**. The game plays back the recorded inputs
+and checks the result against the live match. **START** (Enter) pauses,
+**SELECT** (Tab) ends playback. Use the timeline to rewind or jump to a
+round. The viewer prepares rewind points in the background. On a PC with
+little free memory it keeps fewer of them, so a long jump back can take longer.
+You can switch off recording or leave the players' names out.
+See `docs\REPLAYS.md` (in the release zip).
 
 The game's own **Online** menu entry needs Sony's servers, which are gone: after
 the terms screen it says "A network error occurred" and goes back to the title.
