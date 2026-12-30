@@ -8,8 +8,8 @@ English: [README.md](README.md)
 
 <!-- RELEASE LINE: the version and date in the next two lines change with every release, when it is tagged
 (docs/RELEASING.md "Cutting a release", step 2); the same lines are in README.md. -->
-**Release 1.2.6 (2026-12-29).** Windows
-`T5DR-Online-1.2.6.zip`. [Veröffentlichte Versionen](https://github.com/TheWishin/T5DROnline/releases)
+**Release 1.2.7 (2026-12-30).** Windows
+`T5DR-Online-1.2.7.zip`. [Veröffentlichte Versionen](https://github.com/TheWishin/T5DROnline/releases)
 
 **Community-Discord:** https://discord.gg/4DwDHAkk2x -- Fragen, Matches, Feedback.
 
@@ -48,7 +48,7 @@ und einer einfacheren Bauen-Seite. Der T5DR-Launcher funktioniert weiter, und
 beide können dieselbe T5DR-Installation benutzen. Online immer nur in einem
 Launcher zur selben Zeit. Community für beide: der OpenRecomp-FGC-Discord.
 
-## Stand (1.2.6)
+## Stand (1.2.7)
 
 Du kannst [zu zweit an einem PC spielen](#zwei-spieler-an-einem-pc), die
 Xbox-Vibration einstellen und im Arcade-Modus offline die alten Tekken-5-Stages
@@ -732,7 +732,6 @@ Online-Spiel wird unsere eigene Lobby benutzen.
   (Apache-2.0 mit LLVM-Ausnahme). Die Lizenztexte liegen in `LICENSES\`.
 - Das Spiel selbst ist das Werk von Bandai Namco und dem ursprünglichen
   Tekken-Team.
-- Entwickelt mit Hilfe von Claude (Anthropic), einem KI-Assistenten.
 
 ## Rechtliches
 
